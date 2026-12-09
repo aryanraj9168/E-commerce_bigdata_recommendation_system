@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    numpy==1.26.2 \
+    pandas==2.1.4 \
+    faker==21.0.0 \
+    click==8.1.7 \
+    pyarrow==14.0.2 \
+    tqdm==4.66.1 \
+    python-dotenv==1.0.0
+
+COPY data/generator/ ./data/generator/
+COPY data/schemas/ ./data/schemas/
+
+WORKDIR /app/data/generator
+CMD ["python", "generate_data.py", "--help"]

@@ -1,0 +1,9 @@
+artifact_location: file:///D:/big data project/E-Commerce Recommendation SysteM/mlruns/600739312494918527
+creation_time: 1791864935063
+effective_trace_archival_retention: null
+experiment_id: '600739312494918527'
+last_update_time: 1791864935063
+lifecycle_stage: active
+name: ECommerce_BigData_Recommendation_System
+trace_location: null
+workspace: default

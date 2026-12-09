@@ -1,0 +1,2 @@
+Model,Task,Accuracy,Precision,Recall,F1_Score,ROC_AUC,PR_AUC,Spending_Threshold
+Logistic Regression,High-Value Customer Classification,0.9793289664483225,0.9322918629631025,0.9891830287519494,0.959895227008149,0.9975304418363434,0.991941107458688,7869.0

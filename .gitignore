@@ -1,0 +1,118 @@
+# =============================================================================
+# E-COMMERCE BIG DATA PLATFORM - .gitignore
+# =============================================================================
+
+# Environment
+.env
+.env.local
+.env.production
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# PyTest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Data files (large generated data)
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.parquet
+data/sample/*.csv
+data/sample/*.json
+!data/sample/README.md
+
+# Spark checkpoint / output
+checkpoints/
+spark-warehouse/
+derby.log
+metastore_db/
+
+# Models
+bigdata/models/
+*.pkl
+*.joblib
+*.h5
+*.pb
+
+# Docker volumes
+docker/volumes/
+
+# Logs
+logs/
+*.log
+
+# Certificates
+*.pem
+*.key
+*.crt
+
+# Coverage
+coverage.xml
+*.cover
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Benchmarks output
+benchmarks/output/
+
+# SQLite runtime temp files
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Temporary & Office lock files
+tmp/
+temp/
+.tmp/
+~$*

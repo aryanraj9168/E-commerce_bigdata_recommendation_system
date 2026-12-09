@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    kafka-python==2.0.2 \
+    numpy==1.26.2 \
+    pandas==2.1.4 \
+    faker==21.0.0 \
+    python-dotenv==1.0.0 \
+    redis==5.0.1 \
+    requests==2.31.0
+
+COPY kafka/ ./kafka/
+COPY data/generator/ ./data/generator/
+COPY data/schemas/ ./data/schemas/
+
+CMD ["python", "kafka/producer/event_producer.py"]

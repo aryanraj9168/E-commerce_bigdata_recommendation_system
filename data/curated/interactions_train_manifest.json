@@ -1,0 +1,15 @@
+{
+  "dataset_name": "interactions_train",
+  "version": "v1.2.0",
+  "parquet_path": "D:\\big data project\\E-Commerce Recommendation SysteM\\data\\curated\\interactions_train_v1.2.0.parquet",
+  "row_count": 97449,
+  "columns": [
+    "user_id",
+    "product_id",
+    "raw_score",
+    "interaction_count",
+    "latest_timestamp"
+  ],
+  "timestamp": "2026-10-13T05:23:01.740868",
+  "extra_metadata": {}
+}

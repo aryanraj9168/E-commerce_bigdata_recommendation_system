@@ -1,0 +1,20 @@
+FROM apache/hadoop:3.3.6
+
+USER root
+
+ENV HADOOP_HOME=/opt/hadoop
+ENV HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+
+# Hadoop configuration
+COPY hadoop-config/core-site.xml /opt/hadoop/etc/hadoop/core-site.xml
+COPY hadoop-config/hdfs-site-namenode.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+COPY hadoop-config/hadoop-env.sh /opt/hadoop/etc/hadoop/hadoop-env.sh
+
+# Namenode entrypoint
+COPY entrypoint-namenode.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 9870 9000
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["hdfs", "namenode"]

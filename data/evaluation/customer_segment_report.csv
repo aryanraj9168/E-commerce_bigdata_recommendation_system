@@ -1,0 +1,5 @@
+cluster,customer_count,avg_transactions,avg_spending,avg_order_value,avg_unique_products,avg_categories,avg_active_days,avg_recency
+0,213469,6.3,3385.6,544.97,6.3,3.54,6.24,58.18
+1,227729,8.56,6693.35,787.71,8.56,4.18,8.46,38.41
+2,241799,14.03,9376.19,673.94,14.03,4.79,13.79,23.19
+3,316952,10.45,5628.57,539.76,10.45,4.6,10.32,29.01

@@ -1,0 +1,21 @@
+{
+  "dataset_name": "customer_features",
+  "version": "v1.2.0",
+  "parquet_path": "D:\\big data project\\E-Commerce Recommendation SysteM\\data\\curated\\customer_features_v1.2.0.parquet",
+  "row_count": 8000,
+  "columns": [
+    "user_id",
+    "total_spend",
+    "purchase_frequency",
+    "avg_order_value",
+    "recency_days",
+    "category_diversity",
+    "num_sessions",
+    "num_views",
+    "num_carts",
+    "avg_rating_given",
+    "return_rate"
+  ],
+  "timestamp": "2026-10-13T05:23:02.272813",
+  "extra_metadata": {}
+}

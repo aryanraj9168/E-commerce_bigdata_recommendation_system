@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/big data project/E-Commerce Recommendation SysteM/mlruns/600739312494918527/ca51e6a303774f15b76f904a8a142849/artifacts
+end_time: 1791868272335
+entry_point_name: ''
+experiment_id: '600739312494918527'
+lifecycle_stage: active
+run_id: ca51e6a303774f15b76f904a8a142849
+run_name: run_v1.2.0_20261013_104109
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1791868272248
+status: 3
+tags: []
+user_id: Aryan Raj
