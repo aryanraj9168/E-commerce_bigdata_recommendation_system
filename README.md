@@ -12,21 +12,49 @@ An end-to-end Big Data & Machine Learning E-Commerce Platform built with **Apach
 
 ---
 
-## Project Deliverables & Documentation
+## Project Deliverables, Reports & Notebooks
 
-| Deliverable | File |
+| Deliverable | Link |
 | :--- | :--- |
+| **Google Colab Implementation Notebook (Review 3)** | [Open in Google Colab](https://colab.research.google.com/drive/1gX5cSQppQZM78ZUSRoiJEtx-Dv7PPHjs?usp=sharing) |
+| **PySpark MLlib Pipeline Notebook (GitHub)** | [notebooks/ecommerce_spark_ml_pipeline.ipynb](notebooks/ecommerce_spark_ml_pipeline.ipynb) |
 | **Complete Project Report (48 pages, PDF)** | [report/Report_E-Commerce_Recommendation_System.pdf](report/Report_E-Commerce_Recommendation_System.pdf) |
 | **IEEE Research Paper** | [report/IEEE_paper.pdf](report/IEEE_paper.pdf) |
 | **Review 3 Presentation (Final)** | [report/PPT_Review3.pptx](report/PPT_Review3.pptx) |
 | **Review 2 Presentation** | [report/PPT_Review2.pptx](report/PPT_Review2.pptx) |
 | **Review 1 Presentation** | [report/PPT_Review1.pptx](report/PPT_Review1.pptx) |
-| **PySpark ML Pipeline Notebook (Kaggle/Colab)** | [notebooks/ecommerce_spark_ml_pipeline.ipynb](notebooks/ecommerce_spark_ml_pipeline.ipynb) |
 | **System Architecture Diagram** | [docs/arch_diagram.png](docs/arch_diagram.png) |
 | **Viva & Technical Reference Guide** | [docs/viva.md](docs/viva.md) |
-| **Evaluation Benchmark Tables** | [data/evaluation/](data/evaluation/) |
+| **Complete CSV Dataset Catalog (All 12 Tables)** | [data/datasets/README.md](data/datasets/README.md) |
 
-> **Dataset Note:** This project uses a real-world **Kaggle E-Commerce dataset** (12 CSV tables, ~800 MB, 10M+ orders/interactions, 999,949 customers, 49,999 products). Because raw CSV tables exceed GitHub's 100 MB per-file limit, the raw `csv files/` folder is excluded from version control while the cleaned serving database snapshot (`database/ecommerce.db`) and evaluation metrics (`data/evaluation/`) are included directly in this repository.
+---
+
+## Dataset Details & All 12 CSV File Links
+
+This project is powered by a **real-world Kaggle E-Commerce dataset** spanning **Calendar Year 2023** across **12 CSV tables (12.6M+ total records, ~750 MB raw)**:
+- **Customers:** `999,949` verified customers across 4 regional divisions (`Dhaka`, `Chittagong`, `Sylhet`, `Rajshahi`)
+- **Products:** `49,999` unique SKUs across 5 categories (`Clothing`, `Home`, `Toys`, `Electronics`, `Books`)
+- **Transactions & Demand:** `~10.0M` orders · `25,002,399` units sold · `$6.30B` gross recorded revenue · `9,471,164` product-date demand observations
+- **Companion Session-Conversion Benchmark:** [UCI Online Shoppers Purchasing Intention Dataset](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset) (`12,330` raw / `12,205` deduplicated sessions, used in [notebooks/ecommerce_spark_ml_pipeline.ipynb](notebooks/ecommerce_spark_ml_pipeline.ipynb))
+
+Every single CSV file used in this project is included directly in [data/datasets/](data/datasets/) *(the 6 summary/evaluation CSVs are raw `.csv`, and the 6 large transactional/ML CSVs are standard `.csv.gz` archives read natively by Pandas & PySpark with zero manual extraction)*:
+
+| # | Original CSV File | Rows | Raw Size | Direct GitHub Link | Description |
+| :-: | :--- | ---: | ---: | :--- | :--- |
+| 1 | `als_evaluation_improved.csv` | 1 | 192 B | [data/datasets/als_evaluation_improved.csv](data/datasets/als_evaluation_improved.csv) | Implicit ALS ranking metrics (`Precision@10`, `Recall@10`, `Hit_Rate@10`, `NDCG@10`) |
+| 2 | `category_analytics.csv` | 5 | 459 B | [data/datasets/category_analytics.csv](data/datasets/category_analytics.csv) | Category-level sales, units sold, average price, and recorded revenue |
+| 3 | `customer_segment_report.csv` | 4 | 334 B | [data/datasets/customer_segment_report.csv](data/datasets/customer_segment_report.csv) | K-Means customer segment profiles (`avg_spending`, `avg_order_value`, `avg_recency`) |
+| 4 | `high_value_customer_evaluation.csv` | 1 | 254 B | [data/datasets/high_value_customer_evaluation.csv](data/datasets/high_value_customer_evaluation.csv) | Spend-tier Logistic Regression evaluation (`97.93%` Accuracy, `95.99%` F1, `99.75%` ROC-AUC, threshold `$7,869`) |
+| 5 | `kmeans_evaluation.csv` | 1 | 107 B | [data/datasets/kmeans_evaluation.csv](data/datasets/kmeans_evaluation.csv) | K-Means Silhouette score & training cost metrics |
+| 6 | `regional_analytics.csv` | 4 | 390 B | [data/datasets/regional_analytics.csv](data/datasets/regional_analytics.csv) | Regional revenue, transactions, and customer counts across 4 regions |
+| 7 | `als_customer_recommendations.csv` | 500,000 | 16.50 MB | [data/datasets/als_customer_recommendations.csv.gz](data/datasets/als_customer_recommendations.csv.gz) *(6.79 MB)* | Top-K personalized product recommendations & scores per user |
+| 8 | `product_performance.csv` | 249,995 | 16.99 MB | [data/datasets/product_performance.csv.gz](data/datasets/product_performance.csv.gz) *(4.48 MB)* | SKU-level catalog performance, units sold, revenue, and active sale dates |
+| 9 | `customer_analytics.csv` | 999,949 | 70.20 MB | [data/datasets/customer_analytics.csv.gz](data/datasets/customer_analytics.csv.gz) *(18.71 MB)* | Full 1M customer behavioral profiles (spend, frequency, AOV, category diversity) |
+| 10 | `high_value_customer_predictions.csv` | 999,949 | 95.18 MB | [data/datasets/high_value_customer_predictions.csv.gz](data/datasets/high_value_customer_predictions.csv.gz) *(28.70 MB)* | High-value classification features, ground-truth labels, probabilities & segment predictions |
+| 11 | `customer_cluster_assignments.csv` | 375,606 | 151.97 MB | [data/datasets/customer_cluster_assignments.csv.gz](data/datasets/customer_cluster_assignments.csv.gz) *(27.94 MB)* | Raw/standardized feature vectors and K-Means cluster assignments |
+| 12 | `daily_product_demand.csv` | 9,471,164 | 398.66 MB | [H1 Jan–Jun 2023](data/datasets/daily_product_demand_2023_H1.csv.gz) *(46.49 MB · 4,695,439 rows)* · [H2 Jul–Dec 2023](data/datasets/daily_product_demand_2023_H2.csv.gz) *(47.51 MB · 4,775,725 rows)* | Daily SKU-level demand, order volume, and revenue time series for all of 2023 |
+
+See [data/datasets/README.md](data/datasets/README.md) for complete column schemas and ready-to-run Pandas & PySpark loading snippets.
 
 ---
 
