@@ -12,10 +12,73 @@ An end-to-end Big Data & Machine Learning E-Commerce Platform built with **Apach
 
 ---
 
+## Live Website & Serverless API (Deployed on Vercel)
+
+> **Live Production Website:** [https://ecommerce-bigdata-recommendation-sy.vercel.app](https://ecommerce-bigdata-recommendation-sy.vercel.app)  
+> **Alternate Production Alias:** [https://ecommerce-bigdata-recommendation-system-aryanrajnova.vercel.app](https://ecommerce-bigdata-recommendation-system-aryanrajnova.vercel.app)
+
+### Deployment Overview
+
+| Property | Details |
+| :--- | :--- |
+| **Hosting Platform** | [Vercel](https://vercel.com) (Production — Hobby Plan) |
+| **Framework & Runtime** | Next.js 14 (App Router) + Vercel Serverless Functions (Node.js) |
+| **Vercel Project** | `ecommerce-bigdata-recommendation-system` |
+| **Root Directory** | `frontend/` |
+| **CI/CD Auto-Deploy** | Connected to GitHub (`aryanraj9168/E-commerce_bigdata_recommendation_system`, branch `main`) — every push automatically triggers a fresh production build & deployment |
+| **Live Serverless APIs** | Built-in Next.js API Route Handlers ([`frontend/src/app/api/v1/[...path]/route.ts`](frontend/src/app/api/v1/%5B...path%5D/route.ts) & [`frontend/src/app/api/research/route.ts`](frontend/src/app/api/research/route.ts)) serving same-origin `/api/v1/*` and `/api/research` with `@vercel/functions` custom metrics |
+| **Live Dataset Streaming** | Serves all 6 Kaggle summary CSVs from the bundle and streams paginated slices of the 6 large `.csv.gz` datasets (12.6M+ rows) on demand |
+
+### Live Website Pages
+
+| Page | Live URL | Description |
+| :--- | :--- | :--- |
+| **Landing / Home** | [/](https://ecommerce-bigdata-recommendation-sy.vercel.app/) | Platform overview, architecture highlights, and entry point |
+| **Executive Dashboard** | [/dashboard](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard) | Executive KPIs, revenue trends, category mix, and top SKUs |
+| **Sales & Orders Analytics** | [/dashboard/analytics](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/analytics) | Daily/monthly/hourly revenue, conversion funnel, CLV, payments, referrers & discount impact |
+| **ALS Recommendations** | [/dashboard/recommendations](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/recommendations) | Interactive per-user Top-K personalized recommendations & ranking metrics |
+| **Customer Segmentation** | [/dashboard/segments](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/segments) | K-Means behavioral clusters, cluster distribution, and segment profiles |
+| **Product Catalog** | [/dashboard/products](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/products) | Searchable, filterable, sortable SKU catalog across all 5 categories |
+| **Customer Directory** | [/dashboard/customers](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/customers) | Searchable customer directory with segment and RFM spend profiles |
+| **Real-Time Event Stream** | [/dashboard/realtime](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/realtime) | Live Server-Sent Events (SSE) metrics stream, events/sec chart, and trending products |
+| **ML Models & Evaluation** | [/dashboard/models](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/models) | ALS, K-Means, and High-Value Logistic Regression metrics & training specs |
+| **Data Quality Audit** | [/dashboard/quality](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/quality) | Entity-level veracity scores, completeness, and Spark cleaning audit |
+| **ETL Pipeline Monitor** | [/dashboard/pipeline](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/pipeline) | End-to-end HDFS → Spark → MLlib → Serving job flow and run history |
+| **System Health** | [/dashboard/system](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/system) | Live service telemetry, latency checks, and runtime diagnostics |
+| **Research Data Lab (Dashboard)** | [/dashboard/research](https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/research) | Interactive Kaggle CSV explorer embedded inside the dashboard |
+| **Research & Dataset Explorer** | [/research](https://ecommerce-bigdata-recommendation-sy.vercel.app/research) | Standalone Kaggle 12-table CSV dataset viewer & live slice streamer |
+| **Architecture & Big Data 5Vs** | [/architecture](https://ecommerce-bigdata-recommendation-sy.vercel.app/architecture) | Full Big Data architecture walkthrough and 5Vs breakdown |
+| **Sign In** | [/login](https://ecommerce-bigdata-recommendation-sy.vercel.app/login) | Dashboard authentication portal |
+
+### Live Serverless API Endpoints
+
+All API routes run live on the same origin under `https://ecommerce-bigdata-recommendation-sy.vercel.app`:
+
+| Endpoint | Live Test Link | Description |
+| :--- | :--- | :--- |
+| `GET /api/v1/system/health` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/system/health) | Live Vercel serverless runtime & service health telemetry |
+| `GET /api/v1/analytics/overview` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/analytics/overview) | Executive KPI summary (revenue, orders, AOV, users, products) |
+| `GET /api/v1/analytics/revenue/daily?days=90` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/analytics/revenue/daily?days=90) | Daily revenue & order time-series trend |
+| `GET /api/v1/analytics/categories` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/analytics/categories) | Category-level revenue, volume, and pricing analytics |
+| `GET /api/v1/analytics/payments` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/analytics/payments) | Payment method revenue & transaction breakdown |
+| `GET /api/v1/analytics/referrers` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/analytics/referrers) | Traffic referrer source attribution |
+| `GET /api/v1/analytics/discount-impact` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/analytics/discount-impact) | Discount bracket impact on order volume & revenue |
+| `GET /api/v1/recommendations/{user_id}?top_k=10` | [Open JSON (`U0000001`)](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/recommendations/U0000001?top_k=10) | Personalized Top-K ALS product recommendations for a user |
+| `GET /api/v1/customers/segments` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/customers/segments) | K-Means customer segment summaries & centroids |
+| `GET /api/v1/products?page=1&size=24` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/products?page=1&size=24) | Paginated, filterable product catalog |
+| `GET /api/v1/streaming/status` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/streaming/status) | Real-time Kafka / streaming throughput snapshot |
+| `GET /api/v1/streaming/sse/metrics` | [Open Stream](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/streaming/sse/metrics) | Live Server-Sent Events (SSE) metrics feed |
+| `GET /api/v1/system/models` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/system/models) | Registered ML models & evaluation metrics |
+| `GET /api/research?mode=summaries` | [Open JSON](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/research?mode=summaries) | All 6 Kaggle summary & ML evaluation CSV tables |
+| `GET /api/research?mode=slice&file=...` | [Open JSON (ALS slice)](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/research?mode=slice&file=als_customer_recommendations.csv&page=1&pageSize=10) | Live paginated streaming reader for the 6 large `.csv.gz` Kaggle tables |
+
+---
+
 ## Project Deliverables, Reports & Notebooks
 
 | Deliverable | Link |
 | :--- | :--- |
+| **Live Deployed Website (Vercel)** | [https://ecommerce-bigdata-recommendation-sy.vercel.app](https://ecommerce-bigdata-recommendation-sy.vercel.app) |
 | **Google Colab Implementation Notebook (Review 3)** | [Open in Google Colab](https://colab.research.google.com/drive/1gX5cSQppQZM78ZUSRoiJEtx-Dv7PPHjs?usp=sharing) |
 | **PySpark MLlib Pipeline Notebook (GitHub)** | [notebooks/ecommerce_spark_ml_pipeline.ipynb](notebooks/ecommerce_spark_ml_pipeline.ipynb) |
 | **Complete Project Report (48 pages, PDF)** | [report/Report_E-Commerce_Recommendation_System.pdf](report/Report_E-Commerce_Recommendation_System.pdf) |
@@ -513,33 +576,46 @@ GET /system/models                         ML model registry
 
 ## 15. Frontend
 
+**Live Production URL:** [https://ecommerce-bigdata-recommendation-sy.vercel.app](https://ecommerce-bigdata-recommendation-sy.vercel.app)
+
 | Page | Route | Description |
 |------|-------|-------------|
-| Overview | /dashboard | KPI cards + revenue chart + top products |
-| Recommendations | /dashboard/recommendations | User search + ALS card grid + model metrics |
-| Customers | /dashboard/customers | User list with segment filter |
-| Segments | /dashboard/segments | K-Means cards + scatter plot + distribution |
-| Products | /dashboard/products | Searchable product catalog |
-| Sales Analytics | /dashboard/analytics | Revenue trends + funnel + CLV |
-| Real-Time Stream | /dashboard/realtime | Live SSE feed + EPS chart + trending |
-| Data Quality | /dashboard/quality | Quality scores per entity + bar chart |
-| ML Models | /dashboard/models | ALS + K-Means metrics, training info |
-| Pipeline | /dashboard/pipeline | Job flow diagram + run history |
-| System Health | /dashboard/system | Service health + tech stack |
+| Home / Overview | `/` | Landing page with system highlights & quick links |
+| Executive Dashboard | `/dashboard` | KPI cards + revenue chart + top products |
+| Recommendations | `/dashboard/recommendations` | User search + ALS card grid + model metrics |
+| Customers | `/dashboard/customers` | User list with segment filter |
+| Segments | `/dashboard/segments` | K-Means cards + scatter plot + distribution |
+| Products | `/dashboard/products` | Searchable product catalog |
+| Sales Analytics | `/dashboard/analytics` | Revenue trends + funnel + CLV + payments + referrers |
+| Real-Time Stream | `/dashboard/realtime` | Live SSE feed + EPS chart + trending |
+| Data Quality | `/dashboard/quality` | Quality scores per entity + bar chart |
+| ML Models | `/dashboard/models` | ALS + K-Means + Logistic Regression metrics |
+| Pipeline | `/dashboard/pipeline` | Job flow diagram + run history |
+| System Health | `/dashboard/system` | Service health + tech stack |
+| Research Data Lab | `/dashboard/research` · `/research` | Interactive 12-table Kaggle CSV & `.csv.gz` explorer |
+| Architecture & 5Vs | `/architecture` | Big Data pipeline architecture & 5Vs walkthrough |
+| Login | `/login` | Dashboard sign-in page |
 
 ---
 
 ## 16. Installation & Deployment
 
-### Prerequisites
+### Live Cloud Deployment (Vercel)
+The Next.js frontend and serverless API routes (`/api/v1/*` and `/api/research`) are deployed live on Vercel with automatic GitHub CI/CD from the `main` branch:
+- **Production URL:** [https://ecommerce-bigdata-recommendation-sy.vercel.app](https://ecommerce-bigdata-recommendation-sy.vercel.app)
+- **Alternate Alias:** [https://ecommerce-bigdata-recommendation-system-aryanrajnova.vercel.app](https://ecommerce-bigdata-recommendation-system-aryanrajnova.vercel.app)
+- **Root Directory:** `frontend`
+- **API Mode:** Same-origin Vercel Serverless Functions by default (`NEXT_PUBLIC_API_URL=""`), or set `NEXT_PUBLIC_API_URL` to point to a self-hosted FastAPI backend.
+
+### Local Full-Stack Prerequisites (Docker)
 - Docker 24+ and Docker Compose v2
 - 16 GB RAM recommended (Spark + Hadoop + Kafka)
 - 20 GB free disk space
 
-### Quick Start
+### Quick Start (Local)
 ```bash
-git clone <repo>
-cd ecommerce-big-data
+git clone https://github.com/aryanraj9168/E-commerce_bigdata_recommendation_system.git
+cd E-commerce_bigdata_recommendation_system
 
 # Copy environment configuration
 cp .env.example .env
@@ -554,9 +630,11 @@ make status
 ### Access Points
 | Service | URL |
 |---------|-----|
-| Frontend Dashboard | http://localhost:3000 |
-| Backend API | http://localhost:8000 |
-| API Docs (Swagger) | http://localhost:8000/docs |
+| **Live Production Website (Vercel)** | [https://ecommerce-bigdata-recommendation-sy.vercel.app](https://ecommerce-bigdata-recommendation-sy.vercel.app) |
+| **Live Serverless API Health** | [https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/system/health](https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/system/health) |
+| Local Frontend Dashboard | http://localhost:3000 |
+| Local Backend API | http://localhost:8000 |
+| Local API Docs (Swagger) | http://localhost:8000/docs |
 | Spark Master UI | http://localhost:8080 |
 | HDFS NameNode UI | http://localhost:9870 |
 | Kafka | localhost:9094 (external) |
