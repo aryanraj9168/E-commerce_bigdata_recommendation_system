@@ -1,0 +1,2 @@
+Algorithm,Factors,Iterations,Precision@10,Recall@10,Hit_Rate@10,NDCG@10,Evaluated_Customers
+Implicit ALS,64,20,5.9999999999999995e-05,0.0002217857142857143,0.0006,0.00011896809059368571,10000

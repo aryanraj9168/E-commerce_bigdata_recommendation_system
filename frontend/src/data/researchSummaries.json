@@ -1,0 +1,234 @@
+{
+  "als_evaluation_improved.csv": {
+    "headers": [
+      "Algorithm",
+      "Factors",
+      "Iterations",
+      "Precision@10",
+      "Recall@10",
+      "Hit_Rate@10",
+      "NDCG@10",
+      "Evaluated_Customers"
+    ],
+    "rows": [
+      {
+        "Algorithm": "Implicit ALS",
+        "Factors": "64",
+        "Iterations": "20",
+        "Precision@10": "5.9999999999999995e-05",
+        "Recall@10": "0.0002217857142857143",
+        "Hit_Rate@10": "0.0006",
+        "NDCG@10": "0.00011896809059368571",
+        "Evaluated_Customers": "10000"
+      }
+    ]
+  },
+  "category_analytics.csv": {
+    "headers": [
+      "category",
+      "transaction_count",
+      "total_units_sold",
+      "recorded_revenue",
+      "average_price",
+      "unique_products",
+      "unique_customers"
+    ],
+    "rows": [
+      {
+        "category": "Clothing",
+        "transaction_count": "2000352",
+        "total_units_sold": "5001195.0",
+        "recorded_revenue": "1260105645.0",
+        "average_price": "251.92575656684423",
+        "unique_products": "49999",
+        "unique_customers": "864796"
+      },
+      {
+        "category": "Home",
+        "transaction_count": "1999552",
+        "total_units_sold": "4998766.0",
+        "recorded_revenue": "1258528660.0",
+        "average_price": "251.86034071632045",
+        "unique_products": "49999",
+        "unique_customers": "864673"
+      },
+      {
+        "category": "Toys",
+        "transaction_count": "2000187",
+        "total_units_sold": "5002020.0",
+        "recorded_revenue": "1260334637.0",
+        "average_price": "251.9865722554941",
+        "unique_products": "49999",
+        "unique_customers": "864472"
+      },
+      {
+        "category": "Electronics",
+        "transaction_count": "1999493",
+        "total_units_sold": "5000249.0",
+        "recorded_revenue": "1259568746.0",
+        "average_price": "251.92441984042955",
+        "unique_products": "49999",
+        "unique_customers": "864323"
+      },
+      {
+        "category": "Books",
+        "transaction_count": "2000416",
+        "total_units_sold": "5000169.0",
+        "recorded_revenue": "1259592309.0",
+        "average_price": "251.93799389726937",
+        "unique_products": "49999",
+        "unique_customers": "864682"
+      }
+    ]
+  },
+  "customer_segment_report.csv": {
+    "headers": [
+      "cluster",
+      "customer_count",
+      "avg_transactions",
+      "avg_spending",
+      "avg_order_value",
+      "avg_unique_products",
+      "avg_categories",
+      "avg_active_days",
+      "avg_recency"
+    ],
+    "rows": [
+      {
+        "cluster": "0",
+        "customer_count": "213469",
+        "avg_transactions": "6.3",
+        "avg_spending": "3385.6",
+        "avg_order_value": "544.97",
+        "avg_unique_products": "6.3",
+        "avg_categories": "3.54",
+        "avg_active_days": "6.24",
+        "avg_recency": "58.18"
+      },
+      {
+        "cluster": "1",
+        "customer_count": "227729",
+        "avg_transactions": "8.56",
+        "avg_spending": "6693.35",
+        "avg_order_value": "787.71",
+        "avg_unique_products": "8.56",
+        "avg_categories": "4.18",
+        "avg_active_days": "8.46",
+        "avg_recency": "38.41"
+      },
+      {
+        "cluster": "2",
+        "customer_count": "241799",
+        "avg_transactions": "14.03",
+        "avg_spending": "9376.19",
+        "avg_order_value": "673.94",
+        "avg_unique_products": "14.03",
+        "avg_categories": "4.79",
+        "avg_active_days": "13.79",
+        "avg_recency": "23.19"
+      },
+      {
+        "cluster": "3",
+        "customer_count": "316952",
+        "avg_transactions": "10.45",
+        "avg_spending": "5628.57",
+        "avg_order_value": "539.76",
+        "avg_unique_products": "10.45",
+        "avg_categories": "4.6",
+        "avg_active_days": "10.32",
+        "avg_recency": "29.01"
+      }
+    ]
+  },
+  "high_value_customer_evaluation.csv": {
+    "headers": [
+      "Model",
+      "Task",
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1_Score",
+      "ROC_AUC",
+      "PR_AUC",
+      "Spending_Threshold"
+    ],
+    "rows": [
+      {
+        "Model": "Logistic Regression",
+        "Task": "High-Value Customer Classification",
+        "Accuracy": "0.9793289664483225",
+        "Precision": "0.9322918629631025",
+        "Recall": "0.9891830287519494",
+        "F1_Score": "0.959895227008149",
+        "ROC_AUC": "0.9975304418363434",
+        "PR_AUC": "0.991941107458688",
+        "Spending_Threshold": "7869.0"
+      }
+    ]
+  },
+  "kmeans_evaluation.csv": {
+    "headers": [
+      "Algorithm",
+      "Number_of_Clusters",
+      "Silhouette_Score",
+      "Training_Cost"
+    ],
+    "rows": [
+      {
+        "Algorithm": "K-Means",
+        "Number_of_Clusters": "4",
+        "Silhouette_Score": "0.34745697038374435",
+        "Training_Cost": "4174786.54346855"
+      }
+    ]
+  },
+  "regional_analytics.csv": {
+    "headers": [
+      "region",
+      "transaction_count",
+      "total_units_sold",
+      "recorded_revenue",
+      "average_price",
+      "unique_customers",
+      "unique_products"
+    ],
+    "rows": [
+      {
+        "region": "Sylhet",
+        "transaction_count": "2501656",
+        "total_units_sold": "6257432.0",
+        "recorded_revenue": "1576387436.0",
+        "average_price": "251.97706359307594",
+        "unique_customers": "918056",
+        "unique_products": "49999"
+      },
+      {
+        "region": "Dhaka",
+        "transaction_count": "2497583",
+        "total_units_sold": "6245046.0",
+        "recorded_revenue": "1573384764.0",
+        "average_price": "251.90057707791894",
+        "unique_customers": "917987",
+        "unique_products": "49999"
+      },
+      {
+        "region": "Rajshahi",
+        "transaction_count": "2498627",
+        "total_units_sold": "6247319.0",
+        "recorded_revenue": "1572948989.0",
+        "average_price": "251.7886791425851",
+        "unique_customers": "917974",
+        "unique_products": "49999"
+      },
+      {
+        "region": "Chittagong",
+        "transaction_count": "2502134",
+        "total_units_sold": "6252602.0",
+        "recorded_revenue": "1575408808.0",
+        "average_price": "252.04153294747604",
+        "unique_customers": "918103",
+        "unique_products": "49999"
+      }
+    ]
+  }
+}

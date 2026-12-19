@@ -4,7 +4,8 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import Cookies from 'js-cookie'
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+// Use configured external FastAPI URL if set; otherwise use same-origin Next.js /api/v1 Vercel Functions
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || ''
 export const API_BASE_URL = BASE_URL
 export const API_PREFIX = '/api/v1'
 
