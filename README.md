@@ -1,3 +1,46 @@
+<p align="center">
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app">
+    <img src="./docs/live-site-banner.svg" alt="Launch Live Website on Vercel — E-Commerce Big Data Recommendation System" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard">
+    <img src="./docs/card-dashboard.svg" alt="Open Executive Dashboard" width="212" />
+  </a>
+  &nbsp;
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/recommendations">
+    <img src="./docs/card-recommendations.svg" alt="Open ALS Recommender" width="212" />
+  </a>
+  &nbsp;
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app/dashboard/realtime">
+    <img src="./docs/card-realtime.svg" alt="Open Real-Time Stream" width="212" />
+  </a>
+  &nbsp;
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app/research">
+    <img src="./docs/card-research.svg" alt="Open Kaggle 12-CSV Data Lab" width="212" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-Vercel_Production-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo on Vercel" />
+  </a>
+  <a href="https://ecommerce-bigdata-recommendation-sy.vercel.app/api/v1/system/health">
+    <img src="https://img.shields.io/badge/SERVERLESS_API-200_OK-10B981?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Serverless API Status" />
+  </a>
+  <a href="./data/datasets/README.md">
+    <img src="https://img.shields.io/badge/KAGGLE_DATASET-12.6M+_Rows-06B6D4?style=for-the-badge&logo=kaggle&logoColor=white" alt="Kaggle Dataset 12.6M+ Rows" />
+  </a>
+  <a href="./notebooks/ecommerce_spark_ml_pipeline.ipynb">
+    <img src="https://img.shields.io/badge/APACHE_SPARK-MLlib_ALS_%26_KMeans-F59E0B?style=for-the-badge&logo=apachespark&logoColor=white" alt="Apache Spark MLlib" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="./docs/animated-divider.svg" alt="" width="100%" />
+</p>
+
 # E-Commerce Based Purchase Prediction, Customer Segmentation & Recommendation System
 
 > **Personalized Recommendations (ALS) · Behavioral Customer Segmentation (K-Means) · Purchase Prediction (Logistic Regression) · Real-Time Big Data Analytics**
@@ -10,7 +53,9 @@ An end-to-end Big Data & Machine Learning E-Commerce Platform built with **Apach
 - **Anurag Singh Chauhan** (`RA2411028010074`)
 - **Faculty Guide:** Dr. K. Senthil Kumar, Assistant Professor, Department of Networking and Communications
 
----
+<p align="center">
+  <img src="./docs/animated-divider.svg" alt="" width="100%" />
+</p>
 
 ## Live Website & Serverless API (Deployed on Vercel)
 
